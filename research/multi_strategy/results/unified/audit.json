@@ -1,0 +1,50 @@
+{
+  "equal": {
+    "strategy": "unified",
+    "pool": "csi300",
+    "days": 692,
+    "fills": 12953,
+    "missing_dates": [],
+    "min_cash": 33161.081554329256,
+    "delist_events": 0,
+    "writeoff_value": 0.0,
+    "delisted": [],
+    "cash_options": 0,
+    "bonus_events": 2,
+    "avg_holdings": 29.976878612716764,
+    "max_names": 30,
+    "max_exits": 5
+  },
+  "risk_equal": {
+    "strategy": "unified",
+    "pool": "csi300",
+    "days": 692,
+    "fills": 12732,
+    "missing_dates": [],
+    "min_cash": 33419.920902114536,
+    "delist_events": 0,
+    "writeoff_value": 0.0,
+    "delisted": [],
+    "cash_options": 0,
+    "bonus_events": 1,
+    "avg_holdings": 29.984104046242773,
+    "max_names": 30,
+    "max_exits": 5
+  },
+  "markowitz": {
+    "strategy": "unified",
+    "pool": "csi300",
+    "days": 692,
+    "fills": 14386,
+    "missing_dates": [],
+    "min_cash": 33752.693973952664,
+    "delist_events": 0,
+    "writeoff_value": 0.0,
+    "delisted": [],
+    "cash_options": 0,
+    "bonus_events": 0,
+    "avg_holdings": 29.95086705202312,
+    "max_names": 30,
+    "max_exits": 5
+  }
+}

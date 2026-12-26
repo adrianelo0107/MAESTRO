@@ -1,0 +1,23 @@
+{
+  "upstream_commit": "a50dedbddcaaf7969aacce4f81d2f350dfc7a9ba",
+  "industry_sources": [
+    {
+      "source": "local historical workbook",
+      "filename": "StockClassifyUse_stock.xls",
+      "sha256": "15979d9cf8a3b83ccc8dadc967de52f35e667b4f4da5e4e4e3dd5a8bb1f17402",
+      "rows": 11803,
+      "update_min": "2015-10-26 10:31:00",
+      "update_max": "2022-09-29 18:32:00"
+    },
+    {
+      "source": "https://www.swsresearch.com/swindex/pdf/SwClass2021/StockClassifyUse_stock.xls",
+      "filename": "industry_latest.xls",
+      "sha256": "150ff89890808b9c9109536b0c0c7c54dc4c3ccda5b0cf1cb1a4c1a9971dd71d",
+      "rows": 12940,
+      "update_min": "2015-10-26 10:31:00",
+      "update_max": "2026-11-20 14:20:00"
+    }
+  ],
+  "industry_events_sha256": "b8f2c884600fde4b8407bc6e6ea24a197150a188a3b0293d4a456368efec1af0",
+  "industry_event_policy": "max(effective, update) available at the signal close; after-close changes available on the next session; use the latest effective classification known at the time"
+}

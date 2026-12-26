@@ -1,0 +1,66 @@
+{
+  "version": "RF1",
+  "time": "2026-11-26 before reading first model test results",
+  "estimator": "Categorical conditional factor VAE. One four-state macro/style factor assigned via half-market posterior on training days, a market-only prior, nine ordered stock-rank bins. Update a regularized stock-specific table of emission probabilities daily from realised past cross sections, and let a neural decoder learn the difference between current characteristics and those reference emissions. Compute expected rank by integrating the shared factor and emission bin distribution. Include the entire history exposure table and market statistics in matched neural controls.",
+  "windows": {
+    "late": {
+      "data": "late",
+      "train": [
+        2015,
+        2022
+      ],
+      "valid": 2023,
+      "test": [
+        2024,
+        2025
+      ]
+    },
+    "bridge23": {
+      "data": "late",
+      "train": [
+        2015,
+        2020
+      ],
+      "valid": 2021,
+      "test": [
+        2022,
+        2023
+      ]
+    },
+    "paper": {
+      "data": "paper",
+      "train": [
+        2010,
+        2017
+      ],
+      "valid": 2018,
+      "test": [
+        2019,
+        2020
+      ]
+    },
+    "confirm": {
+      "data": "confirm",
+      "lineage": "late",
+      "test": [
+        2026,
+        2026
+      ]
+    }
+  },
+  "date_firewall": "Drop 20 clipped legacy variables for all RF models, including the 2022-23 vintage, to avoid future normalization. All predictors are current or past observable price features. The rolling empirical table for all vintages is constructed in a single 2006-2026 pass. Training and validation settle by period end. No 2022-23 model choice based on that period's predictions; it is a held-out vintage for this method, though raw dates previously used elsewhere.",
+  "arms": [
+    "point",
+    "marginal",
+    "regime",
+    "shuffled"
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "selection": "Common sufficient-statistics initializer and four alternatives, 12 full-pass date epochs per seed, EMA, choose by validation AllA Rank IC from gain grid 0,.25,.5,1. Randomized state control preserves denominator, parameter sizes, true historical inputs, number of updates. Same-input normal rank ridge, previous methods, original FactorVAE and ranking heads all reported. Primary 2024-25 all A and confirmation 2022-23. Use five-seed daily paired bootstrap, both annual directions, 20-/60-day blocks. Claim only model/parts supported by paired evidence. Open confirmation after decisions locked."
+}

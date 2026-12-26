@@ -1,0 +1,24 @@
+{
+  "method": "equal",
+  "selection_end": "2025-12-31",
+  "selection_metric": "net Sharpe, then lower MDD, then lower turnover",
+  "eligible": [
+    "equal",
+    "markowitz",
+    "mv_cost",
+    "core20",
+    "core35",
+    "core20_cost",
+    "core35_cost"
+  ],
+  "holdout_difference": {
+    "comparator": "mv_cost",
+    "block_days": 20,
+    "resamples": 3000,
+    "annualized_mean_difference": -0.0011038846552730744,
+    "interval_95": [
+      -0.15876285263672887,
+      0.1534095250923628
+    ]
+  }
+}

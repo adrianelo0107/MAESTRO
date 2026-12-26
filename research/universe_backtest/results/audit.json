@@ -1,0 +1,119 @@
+{
+  "accounts": [
+    {
+      "strategy": "of1",
+      "pool": "all_a",
+      "days": 692,
+      "fills": 68121,
+      "missing_dates": [
+        "2024-01-02",
+        "2025-12-31",
+        "2026-01-05"
+      ],
+      "min_cash": 24740.952266754637,
+      "delist_events": 0,
+      "writeoff_value": 0.0,
+      "delisted": [],
+      "cash_options": 0,
+      "bonus_events": 5,
+      "avg_holdings": 92.43497109826589
+    },
+    {
+      "strategy": "dividend",
+      "pool": "all_a",
+      "days": 692,
+      "fills": 548,
+      "missing_dates": [],
+      "min_cash": 522520.66089190845,
+      "delist_events": 0,
+      "writeoff_value": 0.0,
+      "delisted": [],
+      "cash_options": 0,
+      "bonus_events": 1,
+      "avg_holdings": 7.7514450867052025
+    },
+    {
+      "strategy": "master",
+      "pool": "all_a",
+      "days": 692,
+      "fills": 21715,
+      "missing_dates": [],
+      "min_cash": 17172.913841512127,
+      "delist_events": 9,
+      "writeoff_value": 161892.00030565262,
+      "delisted": [
+        "002699",
+        "600220",
+        "000961",
+        "002325",
+        "000976",
+        "002505",
+        "002308",
+        "600083",
+        "603963"
+      ],
+      "cash_options": 0,
+      "bonus_events": 2,
+      "avg_holdings": 30.395953757225435
+    },
+    {
+      "strategy": "of1",
+      "pool": "csi1000",
+      "days": 692,
+      "fills": 59489,
+      "missing_dates": [
+        "2024-01-02",
+        "2025-12-31",
+        "2026-01-05"
+      ],
+      "min_cash": 33790.50288016652,
+      "delist_events": 0,
+      "writeoff_value": 0.0,
+      "delisted": [],
+      "cash_options": 0,
+      "bonus_events": 6,
+      "avg_holdings": 79.59104046242774
+    },
+    {
+      "strategy": "dividend",
+      "pool": "csi1000",
+      "days": 692,
+      "fills": 484,
+      "missing_dates": [],
+      "min_cash": 531865.2964214624,
+      "delist_events": 0,
+      "writeoff_value": 0.0,
+      "delisted": [],
+      "cash_options": 0,
+      "bonus_events": 1,
+      "avg_holdings": 7.5014450867052025
+    },
+    {
+      "strategy": "master",
+      "pool": "csi1000",
+      "days": 692,
+      "fills": 19330,
+      "missing_dates": [],
+      "min_cash": 21741.90742829052,
+      "delist_events": 0,
+      "writeoff_value": 0.0,
+      "delisted": [],
+      "cash_options": 1,
+      "bonus_events": 3,
+      "avg_holdings": 30.01156069364162
+    }
+  ],
+  "dates": [
+    "2024-01-02",
+    "2026-11-12"
+  ],
+  "calendar_days": 692,
+  "of1_verified_signal_days": 689,
+  "master_control": {
+    "stock_scaled_median_abs": 3.4332275390625e-05,
+    "market_scaled_median_abs": 4.470348358154297e-07,
+    "score_rank_corr": 0.9982395262144244,
+    "top30_overlap": 30
+  },
+  "directional_limit_coverage": 0.9982915438874955
+}

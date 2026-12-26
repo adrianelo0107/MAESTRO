@@ -1,0 +1,63 @@
+{
+  "name": "OF1",
+  "registered": "After RF1 results and EF1 development validation, before reading JF1 and EF1 test predictions. No hypothesis of project-wide virgin dates.",
+  "question": "For a stock with a skewed return distribution, its optimal rank can depend on the comparison universe. Does a shared-shock return generator with own-stock historical covariance exposures improve both expected all-market rank and CSI300 rank? Estimate E_{F}[sum_b P_i(b|F) (CDF_{pool}(b-|F)+0.5 P_pool(b|F))] with a frozen FactorVAE historical skip. Supply a CSI-specific score when trading CSI; use a distinct all-market score for all-A evaluation. Compare identical two-output point, independent categorical and fake-state controls.",
+  "economic_history": "Seven liquid characteristic-mimicking return factors estimated in the opposite half of the tradable market each session, with conditional historical exposures shrunk toward the stock's formation characteristics. Use the realised return innovations, including overnight and intraday components, only AFTER observation. Expose the same causal innovation histories, index cohorts and own-beta estimates to every control. Macro uncertainty shared across stocks; each stock-day supplies conditional return and rank observations. No test label supplied to forecast.",
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "windows": {
+    "late": {
+      "train": [
+        2015,
+        2022
+      ],
+      "valid": 2023,
+      "test": [
+        2024,
+        2025
+      ]
+    },
+    "bridge23": {
+      "train": [
+        2015,
+        2020
+      ],
+      "valid": 2021,
+      "test": [
+        2022,
+        2023
+      ]
+    },
+    "paper": {
+      "train": [
+        2010,
+        2017
+      ],
+      "valid": 2018,
+      "test": [
+        2019,
+        2020
+      ]
+    },
+    "confirm": {
+      "lineage": "late",
+      "test": [
+        2026,
+        2026
+      ]
+    }
+  },
+  "arms": [
+    "point",
+    "independent",
+    "shared",
+    "permuted"
+  ],
+  "selection": "12 full training-date sweeps for each of five seeds and three training vintages. One locked scale from [0,.25,.5,1] and epoch selected using 70% validation AllA and 30% CSI300 RankIC; report unshrunk scores. Same training budget, historical inputs and control architectures. Visible-stock sampling uses parallel strata with inverse-probability weighting. Primary evaluation fixed: 2024–25 AllA gain >=.005 vs old ridge, both calendar years positive and 4/5 seed directions; paired 20/60-day interval. Strict source attribution requires the same-input matched controls to be surpassed. Additional confirmation 2022–23; trading, CSI, early and 2026 windows reported separately.",
+  "targets": "Prior at t close for the t+1 close to t+2 close realised return in percentage points. Real paired win/rank supervision for all and CSI300 opponent pools. Exact half-tie rank includes all observed peer returns, including if stock and opponent coincide. Conditional generator uses finite return grid and an additive historical rank component to preserve within-bin/home signal."
+}

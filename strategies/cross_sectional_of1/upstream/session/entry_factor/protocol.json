@@ -1,0 +1,68 @@
+{
+  "name": "EF1",
+  "registration": "RF1 first two test windows reviewed before design. JF1 was already locked and training. PC1 and JF1 test results have not been used to select EF1.",
+  "estimand": "Close t signal; conditional rank of the return from t+1 close to t+2 close. Model the unobserved state during the wait to entry. Integrate the nine entry-day overnight and intraday return-tercile pairs (+ one unobserved entry), in conjunction with a four-state market shared factor drawn at entry. Interpret as distribution of price states, not counterfactual causal intervention. Fit conditional payoff factors on real dated stock-day outcomes. No entry / realised market / realised return supplied to prediction.",
+  "model": "Conditional finite-mixture generative stock-state bridge. Original FactorVAE prior forecasts and 8-dimensional historical ranking head are kept as covariates. Estimate a low-rank conditional return surface and stock-specific entry probabilities. Supplement with weekly recurrent empirical rank exposures and market microstructure variables, visible in all arms. Frozen original GRU and trainable low-dimensional exposures. Same-feature point/ridge, auxiliary transition prediction without conditional payoff, permuted entry payoffs and true entry-conditioned predictions. Additional controls collapse the learned entry probabilities to historical frequency at inference.",
+  "primary": "AllA 2024-2025 +.005 vs previous strong ordinary ridge; >=4/5 seeds; annual differences positive; paired 20/60-session circular block bootstrap 5000 draws; economic attribution vs same-input direct, auxiliary and datewise permuted. Compare with the best frozen earlier factor-model controls as available. CSI300 and costed Top50 measured separately.",
+  "windows": {
+    "late": {
+      "data": "late",
+      "train": [
+        2015,
+        2022
+      ],
+      "valid": 2023,
+      "test": [
+        2024,
+        2025
+      ]
+    },
+    "paper": {
+      "data": "paper",
+      "train": [
+        2010,
+        2017
+      ],
+      "valid": 2018,
+      "test": [
+        2019,
+        2020
+      ]
+    },
+    "bridge23": {
+      "data": "late",
+      "train": [
+        2015,
+        2020
+      ],
+      "valid": 2021,
+      "test": [
+        2022,
+        2023
+      ]
+    },
+    "confirm": {
+      "data": "confirm",
+      "lineage": "late",
+      "test": [
+        2026,
+        2026
+      ]
+    }
+  },
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "arms": [
+    "direct",
+    "auxiliary",
+    "bridge",
+    "permuted"
+  ],
+  "selection": "12 complete epochs, equal day losses, development selection .7 All A + .3 CSI. No seed screening. Regression target global rank with an explicit member rank objective. Ordered path states use empirical spot distribution and an estimated prior at t. Evaluate raw unshrunk forecasts as well as validation-locked shrinkage.",
+  "basis": "All price features computed starting at 2006 on the historical eligible cross section with no stock requiring future observations. Historical holding weekday is observable at the close. Expected weekday for t+2 uses ordinary Mon–Fri arithmetic and ignores unexpected closures and holidays. True market state for auxiliary training at t+1 is derived from a donor market partition. Compare 2022–23 and 2024–25 individually; neither wholly project-unseen."
+}

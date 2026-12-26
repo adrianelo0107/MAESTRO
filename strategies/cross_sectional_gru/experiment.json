@@ -1,0 +1,7 @@
+{
+  "splits": {"train": ["2018-01-01","2022-12-31"], "validation": ["2023-01-01","2023-12-31"], "test": ["2024-01-01","2025-12-31"]},
+  "lookback": 60, "horizons": [1,5,10,20], "features": ["high","open","low","close","volume"],
+  "min_observations": 48, "hidden": 32, "layers": 2, "seed": 0,
+  "epochs": 100, "patience": 20, "learning_rate": 0.001, "clip_quantiles": [0.001,0.999],
+  "clip_sample": 200000, "top_k": 30, "one_way_fee": 0.0005, "annual_days": 252
+}

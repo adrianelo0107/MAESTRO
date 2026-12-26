@@ -1,0 +1,64 @@
+{
+  "name": "JF1",
+  "registered": "Before opening any RF1 or PC1 test forecasts",
+  "primary": "2024–2025 All A RankIC. 0.005 vs previous strong ridge, positive each calendar year, >=4 of 5 initialisations and positive lower paired 20/60-session block bounds. Direct matched ablations are required to attribute the gain to common-state supervision. CSI300 sorting and own joint strong control evaluated separately.",
+  "windows": {
+    "late": {
+      "train": [
+        2015,
+        2022
+      ],
+      "valid": 2023,
+      "test": [
+        2024,
+        2025
+      ]
+    },
+    "bridge23": {
+      "train": [
+        2015,
+        2020
+      ],
+      "valid": 2021,
+      "test": [
+        2022,
+        2023
+      ]
+    },
+    "paper": {
+      "train": [
+        2010,
+        2017
+      ],
+      "valid": 2018,
+      "test": [
+        2019,
+        2020
+      ]
+    },
+    "confirm": {
+      "train_from": "late",
+      "test": [
+        2026,
+        2026
+      ]
+    }
+  },
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "model": "Warm start the actual 20-step FactorVAE GRU, eight continuous return factors, original prior and posterior. Jointly fit a continuous Gaussian return ELBO and an ordered nine-bin rank distribution. Rank location depends on the updated original prior-implied expected common return, volatility and beta through a trainable decoder, and on historical empirical rank exposures to four cross-stock macro states. Include a partially pooled CSI300 coefficient and conditional neural response for large caps. Group-specific rank calibration is visible at signal time.",
+  "arms": [
+    "point",
+    "marginal",
+    "regime",
+    "shuffled"
+  ],
+  "controls": "Identical information, warm start, Gaussian ELBO, validation policy, iterations and rank initializer. Point vs categorical marginal vs ordered joint conditional likelihood vs within-year permuted future state labels. Report ridge only, raw original prior, original rank head, and independent RF1 controls. No use of test labels in selection.",
+  "fit": "10 complete training-date passes per seed. Sample 256 non-CSI stocks plus up to 224 members each session with inverse sampling weights. 65% All A and 35% CSI300 equal-day mean squared rank loss. Fixed training-only partial-pooling ridge initializer. Historical group ranks also visible to controls. All and CSI validation equal model choice across a single scale grid [0,.33,.67,1] and epochs. Project expected conditional category rank into a scalar. Trading evaluation separate.",
+  "claims": "2024–25 is a revisited period, and 2022–23 is a separate vintage of the same market. Subsequent external confirmation is necessary for a publication claim."
+}

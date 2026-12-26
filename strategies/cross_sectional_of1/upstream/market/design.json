@@ -1,0 +1,50 @@
+{
+  "date": "2026-11-25",
+  "purpose": "Stage result against the archived five-seed FactorVAE rank adapter, with attribution to added trading characteristics versus the eight-factor return generator.",
+  "windows": {
+    "paper": {
+      "train": [
+        2010,
+        2017
+      ],
+      "validation": 2018,
+      "history": [
+        2019,
+        2020
+      ]
+    },
+    "late": {
+      "train": [
+        2015,
+        2022
+      ],
+      "validation": 2023,
+      "history": [
+        2024,
+        2025
+      ]
+    },
+    "confirmation": "Calendar 2026 through last available maturity of provider snapshot. Use exactly late-window frozen weights, no refitting using 2024 onward. One candidate and one opening; no selection from confirmation. No outcomes before selection lock."
+  },
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "method": "Daily return-rank ridge on frozen ranking score, historical characteristics, and 8 factor exposures. Factored scenario arm trains against mean rank across a training-only empirical factor shock generator. Counterfactual keeps residual, replaces part of opposite-half realized factor payoff with factor returns sampled from earlier mature days. Sham permutes same shocks across receiving stocks, within the day and half. No returns exposed to the prediction function.",
+  "arms": [
+    "legacy",
+    "core (cache inputs only)",
+    "price_only (new characteristics without factor backbone)",
+    "plain (all inputs, real ranks)",
+    "economic (all inputs, factor-resampled soft ranks)",
+    "sham (all inputs, permuted-shock ranks)"
+  ],
+  "features": "Trailing adjusted OHLC, volume, VWAP, turnover amount and 20 archived signals; use only price-relative ratios and normalized historical quantities, point-in-time eligibility. Daily centered rank features, low-order symmetric nonlinearities and fixed interpretable interactions. No ticker codes, dates or forward returns as predictors.",
+  "fit": "Dates equally weighted. Ridge=0.1; per-arm legacy blend selected on validation in [0,.25,.5,.75,1] (ties choose smaller). Economic is the predesignated primary candidate if it improves over legacy on both development windows by >=.002 and >=4/5 seeds on each. Otherwise use plain if it meets those identical rules. Only validation data can determine the choice. Report all controls.",
+  "confirmation": "Archive candidate before scoring 2026. Primary all-A paired mean daily RankIC improvement versus legacy >=0.002, >=4/5 seeds positive, and 95% circular 20-trading-day block interval lower >0 on 2026. Also require positive mean in both earlier historical followups, report secondary CSI300, RankICIR and per-year. Mechanism attribution requires economics vs both plain and sham to have positive intervals on confirmation (Bonferroni simultaneous 97.5% individual intervals). Report negative outcomes. If 2026 has already been used for exactly this question label historical accordingly; no holdout redesign after unblinding.",
+  "diagnosis": "Repeat old student on successive student-only time folds 2015-17 with original archived teacher fixed, then exact 2018 B1 decomposition. Disclose original teacher training and selection.",
+  "execution": "No changes to existing teacher, reranker, or P2; independent directory. P3 diffusion remains separate."
+}

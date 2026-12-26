@@ -1,0 +1,50 @@
+{
+  "study": "Session-conditioned factor VAE, v1",
+  "motivation": "The total close-to-close rank combines two economic return processes. Supervise both legs while preserving exact target rank and estimate common innovations from an independent donor group using a conjugate Gaussian posterior. Learn the history encoder, exposures, prior and decoder jointly from scratch.",
+  "train": {
+    "late": [
+      2015,
+      2022
+    ],
+    "paper": [
+      2010,
+      2017
+    ]
+  },
+  "validation": {
+    "late": 2023,
+    "paper": 2018
+  },
+  "test": {
+    "late": [
+      2024,
+      2025
+    ],
+    "paper": [
+      2019,
+      2020
+    ],
+    "confirm": [
+      2026,
+      2026
+    ]
+  },
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "arms": [
+    "univariate",
+    "two_leg",
+    "factor"
+  ],
+  "controls": "Same visible histories, same architecture and parameter tensors, sampling, two-half assignment, date batches, optimizer, validation budget and seeds. Univariate learns full rank only; two_leg adds rank-preserving overnight/intraday credits but uses independent conditional means; factor adds cross-stock predictive posterior and coherent shared Gaussian risk. Also same-input ridge and earlier frozen FactorVAE, ranking head, ordinary ridge and strongest archived non-generated labels. Test common-stock common-date scores; prior-only inference.",
+  "primary": "2024-25 full A mean daily Rank IC difference versus previous ordinary ridge and original ranking head. Seek >=.005 over the strong project ridge, positive each year and 4/5 seeds, lower 95% paired 20-day moving-block bound >0. To claim distinct value of the proposed economic mechanism require paired interval over the strongest same-input neural control >0; otherwise decompose and iterate. Report CSI300 separately including prior CSI-specific fine tune where stock indices available. 2019-20 and 2026 are transport replays; project previously viewed these dates. Held-out tests for new designs to be prospectively specified.",
+  "budget": "12 epochs, AdamW .001, cosine decay floor .00015, 8 full-date groups per step, per-date 512 stock draw plus up to 128 CSI members for training. Validation on complete real cross sections. Average the two best validation epochs by parameters; deterministic tie rule. Forecast full cross section with prior only. No test-driven seed selection.",
+  "forecast": "At t close signal for entry close t+1 to exit close t+2. Each training/validation target must have matured inside its period. Include CSI300 Top50/drop5 close execution, index fees and 95% investment. Estimate uncertainty by pairing seeds first on date; show 60-session sensitivity and Rank ICIR.",
+  "replay": "Archive static 0.07810 (2024-25) the starting hurdle. Demonstrate actual end-to-end generative factor model vs same-input controls; no external slow-price postprocessor.",
+  "date": "2026-11-26"
+}

@@ -1,0 +1,9 @@
+{
+  "strategy_id": 1,
+  "name": "GRU",
+  "retraining": "annual",
+  "model_directory": "models/annual",
+  "training_pool": "all_a",
+  "trading_pool": "csi300",
+  "holding_sessions": 5
+}
