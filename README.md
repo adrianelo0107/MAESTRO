@@ -64,6 +64,5 @@ OF1 和 MASTER 同时下跌的 249 个交易日中，红利增强有 70 天上�
 | [research/multi_strategy](research/multi_strategy) | 盘前信号、跨日回放、收益归因、Top30/Drop5 和均值–方差实验 |
 | [research/universe_backtest](research/universe_backtest) | 沪深全 A、沪深 300、中证 1000 三股票池的日频回测与账本校验 |
 | [strategies](strategies) | 三套路演策略，以及 GRU、FactorGCL、FactorVAE 和 TRIALS 的研究实现 |
-| [FinAgent](FinAgent) | 早期 A 股多模态交易 Agent 适配，独立于 MAESTRO 组合执行流程 |
 
 公开版包含源码、合成示例、回测汇总、归一化净值和路演图解。课程 SDK、授权行情、新闻原文、训练权重与个人配置由运行者在本地准备。[数据与依赖说明](docs/setup.md) · [第三方来源与许可](THIRD_PARTY.md)

@@ -84,12 +84,12 @@ python figures/gen_fig_selected_nav.py
 
 ### 2026 年分钟数据的日频回测
 
-在本目录使用项目的 FinAgent Python 环境（包含课程 SDK 和 PyArrow），将 `--qlib` 指向覆盖至 2026-11-12 的本地 Qlib 中国行情目录，内含 `calendars/day.txt`、`features/股票代码/factor.day.bin` 和指数收盘文件。项目内 `data/minute/2025-01-01_2026-11-12` 提供原始量价，课程接口只用于补充涨跌停价及可选的缺口对照。首次运行会在 `artifacts/minute_oos_2026/` 缓存聚合日线与补充数据。
+在本目录使用项目根目录的 `.venv` 环境（包含课程 SDK 和 PyArrow），将 `--qlib` 指向覆盖至 2026-11-12 的本地 Qlib 中国行情目录，内含 `calendars/day.txt`、`features/股票代码/factor.day.bin` 和指数收盘文件。项目内 `data/minute/2025-01-01_2026-11-12` 提供原始量价，课程接口只用于补充涨跌停价及可选的缺口对照。首次运行会在 `artifacts/minute_oos_2026/` 缓存聚合日线与补充数据。
 
 ```powershell
 $qlibData = '/path/to/cn_data'
-../../FinAgent/.venv/Scripts/python.exe minute_oos.py --qlib $qlibData
-../../FinAgent/.venv/Scripts/python.exe minute_oos.py --qlib $qlibData --check-daily-gaps
+../../.venv/Scripts/python.exe minute_oos.py --qlib $qlibData
+../../.venv/Scripts/python.exe minute_oos.py --qlib $qlibData --check-daily-gaps
 ```
 
 第一条回测命令生成正式策略的指标、净值图与每日批次，第二条额外计算补齐 27 个股票日后的敏感性结果。[2026 年回测结果](回测结果.md)

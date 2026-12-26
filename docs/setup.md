@@ -16,7 +16,7 @@ python docs/verify_results.py
 
 ## 课程环境中的 Agent
 
-在 Python 3.12 虚拟环境中安装课程提供的 `arena-sdk 0.2.7`，需要取数时再安装课程的研究数据接入组件。以下命令在根目录执行。组合测试会生成临时日历、行情和模型分数，模型响应由测试夹具提供。
+研究脚本示例假设项目根目录有一个名为 `.venv` 的 Python 3.12 虚拟环境。激活该环境后，安装课程提供的 `arena-sdk 0.2.7`，需要取数时再安装课程的研究数据接入组件。以下命令在根目录执行。组合测试会生成临时日历、行情和模型分数，模型响应由测试夹具提供。
 
 ```bash
 python -m pip install numpy pandas pyarrow python-dotenv
@@ -41,4 +41,3 @@ arena daycheck submission --seed 42 --out out/daycheck
 - 课程账号、证书与服务地址按课程开发包装到本机。将个人配置放在本机 `.env`，行情、财报、标题、历史成份和企业行动记录按各研究脚本的目录约定存放。
 - Qlib 日线目录可通过 `QLIB_CN_DATA` 指定。跨股票池的 OF1 原始实验目录由 `MAESTRO_RESEARCH_ROOT` 指定。原研究依赖的冻结训练权重、特征面板、个股级预测、第三方数据快照需自行配置。
 - [各策略目录](../strategies)记录不同模型的依赖、标签、训练窗口和推理方式。训练环境各自独立。文档中 `out/`、`models/`、`artifacts/`、`data/` 等路径均指研究环境中的本地输入或产物。仓库仅附选定汇总记录和公开展示图。
-- [FinAgent](../FinAgent) 是独立实验。进入该目录，按其说明设置单独的虚拟环境和模型服务参数。

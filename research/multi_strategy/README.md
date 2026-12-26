@@ -11,7 +11,7 @@
 从项目根目录执行。首日可省略业绩归因。次日信号传入上一交易日的 `performance.json`。MASTER 单测用 `fixed` 把全部名义预算给 MASTER，账户总股票目标上限为 98%。
 
 ```powershell
-$py = ".\FinAgent\.venv\Scripts\python.exe"
+$py = ".\.venv\Scripts\python.exe"
 & $py research/multi_strategy/signals.py 2026-11-02 out/message.md --team
 & $py research/multi_strategy/replay.py --team --start 2026-11-02 --end 2026-11-05 --mode llm --out out/multi_strategy/my_team
 & $py research/multi_strategy/signals.py 2026-11-03 out/message.md --team --previous-performance out/multi_strategy/my_team/2026-11-02/performance.json
@@ -35,7 +35,7 @@ OF1 五个种子共享一个策略预算，红利增强在月初选择低波及�
 从仓库根目录运行以下命令。日期区间从月首开始，用现金账户同时检验首次建仓和后续延续。相同输入下再次真实调用，模型可能给出不同决定。
 
 ```powershell
-$py = ".\FinAgent\.venv\Scripts\python.exe"
+$py = ".\.venv\Scripts\python.exe"
 & $py strategies/dividend_enhancement/fetch_inputs.py 2026-11-02 2026-11-05
 & $py strategies/dividend_enhancement/signals.py 2026-11-02 2026-11-05
 & $py research/multi_strategy/fetch_news.py 2026-11-02 2026-11-05
@@ -102,10 +102,10 @@ $d = "out/multi_strategy/my_run/live/2026-11-02"
 
 ```powershell
 .\.venv\Scripts\arena.exe selfcheck submission
-.\FinAgent\.venv\Scripts\python.exe research/multi_strategy/replay.py --daycheck
-.\FinAgent\.venv\Scripts\python.exe research/multi_strategy/replay.py --start 2026-01-05 --end 2026-11-05 --out out/multi_strategy/2026_fixed
-.\FinAgent\.venv\Scripts\python.exe research/multi_strategy/replay.py --start 2026-01-05 --end 2026-11-05 --mode rules --out out/multi_strategy/2026_rules
-.\FinAgent\.venv\Scripts\python.exe -m unittest discover -s research/multi_strategy -p test_agent.py
+.\.venv\Scripts\python.exe research/multi_strategy/replay.py --daycheck
+.\.venv\Scripts\python.exe research/multi_strategy/replay.py --start 2026-01-05 --end 2026-11-05 --out out/multi_strategy/2026_fixed
+.\.venv\Scripts\python.exe research/multi_strategy/replay.py --start 2026-01-05 --end 2026-11-05 --mode rules --out out/multi_strategy/2026_rules
+.\.venv\Scripts\python.exe -m unittest discover -s research/multi_strategy -p test_agent.py
 ```
 
 历史回放以 100 万元现金启动，1 月 5 日按前一交易日的信号建仓。14:50 冻结数量，假定立即接纳，在 14:51 开始的分钟用开盘价成交（行情结束标签为 14:52）。两策略共用整手、T+1、按方向涨跌停以及先卖后买的现金约束。买卖佣金各为 0.025%，卖出另收 0.05% 印花税。执行分钟缺有效成交或触及方向限制可导致整单拒绝。收盘按当日最近可用原始报价估值，缺当日报价沿用前值，采用课程账户的公司行为口径。没有模拟排队和市场冲击。
